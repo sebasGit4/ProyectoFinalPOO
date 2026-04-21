@@ -8,6 +8,14 @@ package Controlador;
  *
  * @author sebas
  */
+import Modelo.Frase;
+import Modelo.Pictograma;
+
 public class FraseControlador {
-    
+
+    private Frase frase;
+
+    public FraseControlador() {
+        frase = new Frase();
+    }
 }
