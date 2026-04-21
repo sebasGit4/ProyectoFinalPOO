@@ -29,6 +29,15 @@ public class PictogramaControlador {
         listaPictogramas.add(new Pictograma("Casa", "imagenes/casa.png", "Lugares"));
         listaPictogramas.add(new Pictograma("Colegio", "imagenes/colegio.png", "Lugares"));
     }
+
+    public ArrayList<Pictograma> getListaPictogramas() {
+        return listaPictogramas;
+    }
+
+    public void setListaPictogramas(ArrayList<Pictograma> listaPictogramas) {
+        this.listaPictogramas = listaPictogramas;
+    }
+
     
-    
+
 }
