@@ -37,7 +37,17 @@ public class PictogramaControlador {
     public void setListaPictogramas(ArrayList<Pictograma> listaPictogramas) {
         this.listaPictogramas = listaPictogramas;
     }
-
     
+    //metodo que recibe el nombre de una categoría y devuelve solo los pictogramas que pertenecen a ella.
+
+    public ArrayList<Pictograma> getPorCategoria(String categoria) {
+        ArrayList<Pictograma> filtrados = new ArrayList<>();
+        for (Pictograma p : listaPictogramas) {
+            if (p.getCategoria().equals(categoria)) {
+                filtrados.add(p);
+            }
+        }
+        return filtrados;
+    }
 
 }
