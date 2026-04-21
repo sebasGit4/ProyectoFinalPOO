@@ -8,6 +8,14 @@ package Modelo;
  *
  * @author sebas
  */
+import java.util.ArrayList;
+
 public class Frase {
     
+    private ArrayList<Pictograma> pictogramas;
+
+    public Frase() {
+        this.pictogramas = new ArrayList<>();
+    }
+
 }
