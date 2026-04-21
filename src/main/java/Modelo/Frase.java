@@ -25,4 +25,14 @@ public class Frase {
     public void limpiarFrase() {
         pictogramas.clear();
     }
-}
+
+    public ArrayList<Pictograma> getPictogramas() {
+        return pictogramas;
+    }
+
+    public void setPictogramas(ArrayList<Pictograma> pictogramas) {
+        this.pictogramas = pictogramas;
+    }
+    
+    
+}   
