@@ -8,6 +8,15 @@ package Controlador;
  *
  * @author sebas
  */
+import Modelo.Pictograma;
+import java.util.ArrayList;
+
 public class PictogramaControlador {
+    private ArrayList<Pictograma> listaPictogramas;
+
+    public PictogramaControlador() {
+        listaPictogramas = new ArrayList<>();
+    }
+    
     
 }
