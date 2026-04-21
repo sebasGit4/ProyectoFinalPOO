@@ -11,11 +11,18 @@ package Modelo;
 import java.util.ArrayList;
 
 public class Frase {
-    
+
     private ArrayList<Pictograma> pictogramas;
 
     public Frase() {
         this.pictogramas = new ArrayList<>();
     }
 
+    public void agregarPictograma(Pictograma p) {
+        pictogramas.add(p);
+    }
+
+    public void limpiarFrase() {
+        pictogramas.clear();
+    }
 }
