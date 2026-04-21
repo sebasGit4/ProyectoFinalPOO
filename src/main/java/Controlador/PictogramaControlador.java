@@ -49,5 +49,12 @@ public class PictogramaControlador {
         }
         return filtrados;
     }
+    
+        public void agregarPictograma(Pictograma p) {
+        listaPictogramas.add(p);
+    }
 
+    public void eliminarPictograma(Pictograma p) {
+        listaPictogramas.remove(p);
+    }
 }
