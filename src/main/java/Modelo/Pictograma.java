@@ -44,4 +44,9 @@ public class Pictograma {
         this.categoria = categoria;
     }
 
+    @Override
+    public String toString() {
+        return nombre;
+    }
+
 }
