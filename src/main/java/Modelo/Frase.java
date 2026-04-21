@@ -34,5 +34,13 @@ public class Frase {
         this.pictogramas = pictogramas;
     }
     
-    
-}   
+    //metodo puente entre los pictogramas seleccionados y la voz
+    //uniendo los nombres de todos los pictogramas que el usuario fue seleccionando
+    public String getTextoCompleto() {
+        String texto = "";
+        for (Pictograma p : pictogramas) {
+            texto = texto + p.getNombre() + " ";
+        }
+        return texto;
+    }
+}
