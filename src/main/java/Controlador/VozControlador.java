@@ -9,5 +9,8 @@ package Controlador;
  * @author sebas
  */
 public class VozControlador {
+    public void leer(String texto){
     
+        System.out.println("Leyendo: " + texto);
+    }
 }
