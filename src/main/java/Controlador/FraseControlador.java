@@ -18,4 +18,12 @@ public class FraseControlador {
     public FraseControlador() {
         frase = new Frase();
     }
+
+    public void agregarPictograma(Pictograma p) {
+        frase.agregarPictograma(p);
+    }
+
+    public void limpiarFrase() {
+        frase.limpiarFrase();
+    }
 }
