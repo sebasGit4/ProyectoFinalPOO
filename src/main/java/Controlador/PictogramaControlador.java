@@ -12,10 +12,22 @@ import Modelo.Pictograma;
 import java.util.ArrayList;
 
 public class PictogramaControlador {
+
     private ArrayList<Pictograma> listaPictogramas;
 
     public PictogramaControlador() {
         listaPictogramas = new ArrayList<>();
+    }
+
+    public void cargarPictogramas() {
+        listaPictogramas.add(new Pictograma("Agua", "imagenes/agua.png", "Necesidades"));
+        listaPictogramas.add(new Pictograma("Comida", "imagenes/comida.png", "Necesidades"));
+        listaPictogramas.add(new Pictograma("Baño", "imagenes/baño.png", "Baño"));
+        listaPictogramas.add(new Pictograma("Feliz", "imagenes/feliz.png", "Emociones"));
+        listaPictogramas.add(new Pictograma("Triste", "imagenes/triste.png", "Emociones"));
+        listaPictogramas.add(new Pictograma("Dolor", "imagenes/dolor.png", "Emociones"));
+        listaPictogramas.add(new Pictograma("Casa", "imagenes/casa.png", "Lugares"));
+        listaPictogramas.add(new Pictograma("Colegio", "imagenes/colegio.png", "Lugares"));
     }
     
     
