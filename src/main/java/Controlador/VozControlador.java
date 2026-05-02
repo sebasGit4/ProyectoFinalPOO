@@ -8,7 +8,13 @@ package Controlador;
  *
  * @author sebas
  */
+import com.sun.speech.freetts.Voice;
+import com.sun.speech.freetts.VoiceManager;
+
 public class VozControlador {
+    
+    private Voice voz;
+    
     public void leer(String texto){
     
         System.out.println("Leyendo: " + texto);
