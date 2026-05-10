@@ -8,15 +8,17 @@ package Controlador;
  *
  * @author sebas
  */
-import com.sun.speech.freetts.Voice;
-import com.sun.speech.freetts.VoiceManager;
 
 public class VozControlador {
-    
-    private Voice voz;
-    
-    public void leer(String texto){
-    
-        System.out.println("Leyendo: " + texto);
+
+    public void leer(String texto) {
+        try {
+            String comando = "powershell -Command \"Add-Type -AssemblyName System.Speech; " +
+                "$voz = New-Object System.Speech.Synthesis.SpeechSynthesizer; " +
+                "$voz.Speak('" + texto + "')\"";
+            Runtime.getRuntime().exec(comando);
+        } catch (Exception e) {
+            System.out.println("Error al leer: " + e.getMessage());
+        }
     }
 }
