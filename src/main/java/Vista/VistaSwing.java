@@ -4,6 +4,8 @@
  */
 package Vista;
 
+import Vista.GestionSwing;
+
 /**
  *
  * @author sebas
@@ -16,6 +18,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import javax.swing.JButton;
+import java.awt.Image;
+import javax.swing.ImageIcon;
 
 public class VistaSwing extends javax.swing.JFrame {
 
@@ -36,6 +40,8 @@ public class VistaSwing extends javax.swing.JFrame {
         controladorVoz = new VozControlador();
 
         cargarBotonesPictogramas(controladorPictograma.getTodos());
+        reproducirMusica();
+
     }
 
     /**
@@ -54,6 +60,7 @@ public class VistaSwing extends javax.swing.JFrame {
         btnEmociones = new javax.swing.JButton();
         btnLugares = new javax.swing.JButton();
         btnTodos = new javax.swing.JButton();
+        btnGestionar = new javax.swing.JButton();
         panelTablero = new javax.swing.JPanel();
         panelFrase = new javax.swing.JPanel();
         lblFrase = new javax.swing.JLabel();
@@ -73,6 +80,7 @@ public class VistaSwing extends javax.swing.JFrame {
                 btnNecesidadesActionPerformed(evt);
             }
         });
+        panelCategorias.add(btnNecesidades);
 
         btnEmociones.setText("Emociones");
         btnEmociones.addActionListener(new java.awt.event.ActionListener() {
@@ -80,6 +88,7 @@ public class VistaSwing extends javax.swing.JFrame {
                 btnEmocionesActionPerformed(evt);
             }
         });
+        panelCategorias.add(btnEmociones);
 
         btnLugares.setText("Lugares");
         btnLugares.addActionListener(new java.awt.event.ActionListener() {
@@ -87,6 +96,7 @@ public class VistaSwing extends javax.swing.JFrame {
                 btnLugaresActionPerformed(evt);
             }
         });
+        panelCategorias.add(btnLugares);
 
         btnTodos.setText("Todos");
         btnTodos.addActionListener(new java.awt.event.ActionListener() {
@@ -94,33 +104,15 @@ public class VistaSwing extends javax.swing.JFrame {
                 btnTodosActionPerformed(evt);
             }
         });
+        panelCategorias.add(btnTodos);
 
-        javax.swing.GroupLayout panelCategoriasLayout = new javax.swing.GroupLayout(panelCategorias);
-        panelCategorias.setLayout(panelCategoriasLayout);
-        panelCategoriasLayout.setHorizontalGroup(
-            panelCategoriasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelCategoriasLayout.createSequentialGroup()
-                .addGap(284, 284, 284)
-                .addComponent(btnNecesidades, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnEmociones, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnLugares, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnTodos, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-        panelCategoriasLayout.setVerticalGroup(
-            panelCategoriasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelCategoriasLayout.createSequentialGroup()
-                .addGap(5, 5, 5)
-                .addGroup(panelCategoriasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnEmociones)
-                    .addComponent(btnNecesidades)
-                    .addComponent(btnLugares)
-                    .addComponent(btnTodos))
-                .addContainerGap(54, Short.MAX_VALUE))
-        );
+        btnGestionar.setText("Gestionar");
+        btnGestionar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGestionarActionPerformed(evt);
+            }
+        });
+        panelCategorias.add(btnGestionar);
 
         panelTablero.setBackground(new java.awt.Color(204, 255, 204));
         panelTablero.setLayout(new java.awt.GridLayout(1, 0));
@@ -186,7 +178,7 @@ public class VistaSwing extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(panelCategorias, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(panelTablero, javax.swing.GroupLayout.DEFAULT_SIZE, 399, Short.MAX_VALUE)
+                .addComponent(panelTablero, javax.swing.GroupLayout.DEFAULT_SIZE, 448, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(panelFrase, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -200,7 +192,19 @@ public class VistaSwing extends javax.swing.JFrame {
     private void cargarBotonesPictogramas(ArrayList<Pictograma> lista) {
         panelTablero.removeAll();
         for (Pictograma p : lista) {
-            JButton btn = new JButton(p.getNombre());
+            JButton btn = new JButton();
+            btn.setText(p.getNombre());
+            btn.setVerticalTextPosition(JButton.BOTTOM);
+            btn.setHorizontalTextPosition(JButton.CENTER);
+
+            try {
+                ImageIcon icono = new ImageIcon(getClass().getResource("/" + p.getRutaImagen()));
+                Image imagen = icono.getImage().getScaledInstance(120, 120, Image.SCALE_SMOOTH);
+                btn.setIcon(new ImageIcon(imagen));
+            } catch (Exception e) {
+                btn.setText(p.getNombre());
+            }
+
             btn.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     controladorFrase.agregarPictograma(p);
@@ -213,6 +217,18 @@ public class VistaSwing extends javax.swing.JFrame {
         panelTablero.repaint();
     }
 
+    private void reproducirMusica() {
+        try {
+            java.io.InputStream audio = getClass().getResourceAsStream("/musica.wav");
+            javax.sound.sampled.AudioInputStream audioStream = javax.sound.sampled.AudioSystem.getAudioInputStream(audio);
+            javax.sound.sampled.Clip clip = javax.sound.sampled.AudioSystem.getClip();
+            clip.open(audioStream);
+            clip.loop(javax.sound.sampled.Clip.LOOP_CONTINUOUSLY);
+            clip.start();
+        } catch (Exception e) {
+            System.out.println("Error al reproducir musica: " + e.getMessage());
+        }
+    }
     private void btnLeerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLeerActionPerformed
         // TODO add your handling code here:
         controladorVoz.leer(controladorFrase.getTextoFrase());
@@ -243,6 +259,13 @@ public class VistaSwing extends javax.swing.JFrame {
         // TODO add your handling code here:
         cargarBotonesPictogramas(controladorPictograma.getTodos());
     }//GEN-LAST:event_btnTodosActionPerformed
+
+    private void btnGestionarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGestionarActionPerformed
+        // TODO add your handling code here:
+        GestionSwing gestion = new GestionSwing(this, true, controladorPictograma);
+        gestion.setVisible(true);
+        cargarBotonesPictogramas(controladorPictograma.getTodos());
+    }//GEN-LAST:event_btnGestionarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -281,6 +304,7 @@ public class VistaSwing extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnEmociones;
+    private javax.swing.JButton btnGestionar;
     private javax.swing.JButton btnLeer;
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnLugares;
